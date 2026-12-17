@@ -1,0 +1,27 @@
+# Netlify deploy config — static site, no build step.
+[build]
+  publish = "."
+  command = ""
+
+# Hash routing is used, so no SPA redirects are required.
+# Long-cache static assets, always revalidate HTML/data so lesson
+# updates reach students immediately after a redeploy.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/data.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
